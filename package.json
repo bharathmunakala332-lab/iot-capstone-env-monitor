@@ -1,0 +1,18 @@
+{
+  "name": "iot-capstone-env-monitor",
+  "version": "1.0.0",
+  "description": "End-to-end IoT environmental monitoring system: ESP32 firmware with NVS secrets and deep-sleep power management, MQTT 3.1.1 transport with auth/TLS/QoS 1/LWT, offline FIFO buffering, and a live zero-dependency web dashboard.",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node src/main.js",
+    "demo": "node src/demo.js",
+    "broker": "node src/broker.js",
+    "device": "node src/device.js",
+    "dashboard": "node src/server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "MIT"
+}

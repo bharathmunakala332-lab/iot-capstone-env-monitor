@@ -1,0 +1,88 @@
+2026-12-27T17:15:11.202Z === Capstone IoT End-to-End Verification ===
+2026-12-27T17:15:11.216Z [BROKER] Listening on mqtt://127.0.0.1:57881 (auth=required)
+2026-12-27T17:15:11.219Z [DASHBOARD] Live at http://127.0.0.1:57883
+2026-12-27T17:15:11.222Z [BROKER] Client connected: telemetry-ingest-01
+2026-12-27T17:15:11.223Z [BROKER] telemetry-ingest-01 subscribed to "iot/+/telemetry" (QoS 1)
+2026-12-27T17:15:11.223Z [BROKER] telemetry-ingest-01 subscribed to "iot/+/status" (QoS 1)
+2026-12-27T17:15:11.223Z [INGEST] Subscribed to "iot/+/telemetry" and "iot/+/status"
+2026-12-27T17:15:11.383Z --- PHASE 1: Live Authenticated MQTT Publishing ---
+2026-12-27T17:15:11.383Z [DEVICE] Connecting to mqtt://127.0.0.1:57881...
+2026-12-27T17:15:11.386Z [BROKER] Client connected: esp32-env-01 (LWT armed)
+2026-12-27T17:15:11.387Z [DEVICE] Connected (queue=0)
+2026-12-27T17:15:11.458Z [DEVICE] Publishing seq=1 [LIVE] temp=23.8C hum=56.9% bat=3.585V
+2026-12-27T17:15:11.464Z [DEVICE] PUBACK seq=1 (live)
+2026-12-27T17:15:11.465Z [INGEST] esp32-env-01 seq=1 [LIVE] temp=23.8C hum=56.9% bat=3.585V
+2026-12-27T17:15:11.626Z [DEVICE] Publishing seq=2 [LIVE] temp=24.17C hum=56.6% bat=3.57V
+2026-12-27T17:15:11.635Z [DEVICE] PUBACK seq=2 (live)
+2026-12-27T17:15:11.637Z [INGEST] esp32-env-01 seq=2 [LIVE] temp=24.17C hum=56.6% bat=3.57V
+2026-12-27T17:15:11.801Z [DEVICE] Publishing seq=3 [LIVE] temp=24.49C hum=56.2% bat=3.555V
+2026-12-27T17:15:11.805Z [DEVICE] PUBACK seq=3 (live)
+2026-12-27T17:15:11.806Z [INGEST] esp32-env-01 seq=3 [LIVE] temp=24.49C hum=56.2% bat=3.555V
+2026-12-27T17:15:11.960Z --- PHASE 2: Simulated Device Outage (LWT + Offline Buffering) ---
+2026-12-27T17:15:11.960Z [DEVICE] Simulated network outage started for esp32-env-01
+2026-12-27T17:15:11.963Z [BROKER] LWT triggered for esp32-env-01 on "iot/esp32-env-01/status"
+2026-12-27T17:15:11.963Z [BROKER] Client disconnected: esp32-env-01
+2026-12-27T17:15:11.963Z [DEVICE] Connection lost. Buffering offline with exponential backoff.
+2026-12-27T17:15:11.964Z [DEVICE] Next reconnect in 243ms (attempt 1)
+2026-12-27T17:15:12.016Z [DEMO] LWT offline status observed on ingest: true
+2026-12-27T17:15:12.028Z [DEVICE] Buffered offline seq=4 (queue=1, mode=power-save)
+2026-12-27T17:15:12.200Z [DEVICE] Buffered offline seq=5 (queue=2, mode=power-save)
+2026-12-27T17:15:12.220Z [DEVICE] Next reconnect in 445ms (attempt 2)
+2026-12-27T17:15:12.364Z [DEVICE] Buffered offline seq=6 (queue=3, mode=power-save)
+2026-12-27T17:15:12.541Z [DEVICE] Buffered offline seq=7 (queue=4, mode=power-save)
+2026-12-27T17:15:12.672Z [DEVICE] Next reconnect in 1027ms (attempt 3)
+2026-12-27T17:15:13.304Z [DEMO] Readings persisted offline during outage: 4
+2026-12-27T17:15:13.304Z --- PHASE 3: Restore Network -> Reconnect & FIFO Flush ---
+2026-12-27T17:15:13.304Z [DEVICE] Simulated network restored for esp32-env-01
+2026-12-27T17:15:13.304Z [DEVICE] Reconnect attempt #1 to 127.0.0.1:57881...
+2026-12-27T17:15:13.306Z [BROKER] Client connected: esp32-env-01 (LWT armed)
+2026-12-27T17:15:13.306Z [DEVICE] Reconnected! Flushing 4 buffered reading(s)...
+2026-12-27T17:15:13.307Z [DEVICE] Publishing seq=4 [FLUSH] temp=24.75C hum=55.6% bat=3.54V
+2026-12-27T17:15:13.319Z [DEVICE] PUBACK seq=4 (flushed, remaining=3)
+2026-12-27T17:15:13.319Z [DEVICE] Publishing seq=5 [FLUSH] temp=24.92C hum=54.9% bat=3.525V
+2026-12-27T17:15:13.321Z [INGEST] esp32-env-01 seq=4 [BUFFERED] temp=24.75C hum=55.6% bat=3.54V
+2026-12-27T17:15:13.328Z [DEVICE] PUBACK seq=5 (flushed, remaining=2)
+2026-12-27T17:15:13.328Z [DEVICE] Publishing seq=6 [FLUSH] temp=25C hum=54.1% bat=3.51V
+2026-12-27T17:15:13.329Z [INGEST] esp32-env-01 seq=5 [BUFFERED] temp=24.92C hum=54.9% bat=3.525V
+2026-12-27T17:15:13.334Z [DEVICE] PUBACK seq=6 (flushed, remaining=1)
+2026-12-27T17:15:13.334Z [DEVICE] Publishing seq=7 [FLUSH] temp=24.97C hum=53.3% bat=3.495V
+2026-12-27T17:15:13.335Z [INGEST] esp32-env-01 seq=6 [BUFFERED] temp=25C hum=54.1% bat=3.51V
+2026-12-27T17:15:13.339Z [DEVICE] PUBACK seq=7 (flushed, remaining=0)
+2026-12-27T17:15:13.339Z [INGEST] esp32-env-01 seq=7 [BUFFERED] temp=24.97C hum=53.3% bat=3.495V
+2026-12-27T17:15:13.371Z --- PHASE 4: Post-Recovery Live + Low-Battery Power-Save ---
+2026-12-27T17:15:13.383Z [DEVICE] Publishing seq=8 [LIVE] temp=24.85C hum=52.4% bat=3.48V
+2026-12-27T17:15:13.389Z [DEVICE] PUBACK seq=8 (live)
+2026-12-27T17:15:13.391Z [INGEST] esp32-env-01 seq=8 [LIVE] temp=24.85C hum=52.4% bat=3.48V
+2026-12-27T17:15:13.550Z [DEVICE] Publishing seq=9 [LIVE] temp=24.64C hum=51.5% bat=3.465V
+2026-12-27T17:15:13.556Z [DEVICE] PUBACK seq=9 (live)
+2026-12-27T17:15:13.557Z [INGEST] esp32-env-01 seq=9 [LIVE] temp=24.64C hum=51.5% bat=3.465V
+2026-12-27T17:15:13.717Z [DEVICE] Publishing seq=10 [LIVE] temp=24.36C hum=50.6% bat=3.45V
+2026-12-27T17:15:13.720Z [DEVICE] PUBACK seq=10 (live)
+2026-12-27T17:15:13.721Z [INGEST] esp32-env-01 seq=10 [LIVE] temp=24.36C hum=50.6% bat=3.45V
+2026-12-27T17:15:13.922Z --- VERIFICATION SUMMARY ---
+2026-12-27T17:15:13.922Z {
+  "generatedAt": "2026-12-27T17:15:13.922Z",
+  "deviceId": "esp32-env-01",
+  "protocol": "MQTT 3.1.1 (Auth + QoS 1 + LWT)",
+  "totalGenerated": 10,
+  "totalAckedByBroker": 10,
+  "totalUniqueReceived": 10,
+  "missingSeqs": [],
+  "inStrictOrder": true,
+  "lwtOfflineObserved": true,
+  "lwtCountAtBroker": 1,
+  "queueDepthDuringOutage": 4,
+  "bufferedSeqsRecovered": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "powerSaveModeObserved": true,
+  "finalBatteryV": 3.45,
+  "dashboardApiStatus": 200,
+  "dashboardApiReadings": 10,
+  "remainingOfflineBuffer": 0,
+  "passed": true
+}
+2026-12-27T17:15:13.925Z [BROKER] Stopped

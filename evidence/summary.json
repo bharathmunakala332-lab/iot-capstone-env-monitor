@@ -1,0 +1,25 @@
+{
+  "generatedAt": "2026-12-27T17:15:13.922Z",
+  "deviceId": "esp32-env-01",
+  "protocol": "MQTT 3.1.1 (Auth + QoS 1 + LWT)",
+  "totalGenerated": 10,
+  "totalAckedByBroker": 10,
+  "totalUniqueReceived": 10,
+  "missingSeqs": [],
+  "inStrictOrder": true,
+  "lwtOfflineObserved": true,
+  "lwtCountAtBroker": 1,
+  "queueDepthDuringOutage": 4,
+  "bufferedSeqsRecovered": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "powerSaveModeObserved": true,
+  "finalBatteryV": 3.45,
+  "dashboardApiStatus": 200,
+  "dashboardApiReadings": 10,
+  "remainingOfflineBuffer": 0,
+  "passed": true
+}

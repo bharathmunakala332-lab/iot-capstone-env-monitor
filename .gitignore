@@ -1,0 +1,24 @@
+# Secrets & local environment config (NEVER commit real credentials)
+.env
+.env.*
+!.env.example
+secrets.h
+firmware/**/secrets.h
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+
+# Runtime transient state (offline buffers & history logs)
+data/
+*.log
+
+# Dependencies & build artifacts
+node_modules/
+.pio/
+build/
+
+# OS files
+.DS_Store
+Thumbs.db
